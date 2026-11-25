@@ -30,6 +30,12 @@ export default function Quiz() {
       setCurrentQuestion(currentQuestion + 1);
       setSelectedAnswer(null);
     }
+
+  }
+  function stopQuiz() {
+    setQuizStarted(false);
+    setCurrentQuestion(0);
+    setSelectedAnswer(null);
   }
 
   return (
@@ -93,6 +99,10 @@ export default function Quiz() {
               selectedAnswer={selectedAnswer}
               onSelectAnswer={selectAnswer}
             />
+
+            <button className="quiz-stop" onClick={stopQuiz}>
+              Zastavit kvíz
+            </button>
 
             <button
               className="quiz-next"

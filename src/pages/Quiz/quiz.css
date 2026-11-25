@@ -133,6 +133,25 @@
     margin-top: 20px;
 }
 
+.quiz-stop {
+    display: block;
+    margin: 15px auto 40px;
+    padding: 11px 24px;
+    background: transparent;
+    color: #aab8ce;
+    border: 1px solid #34445f;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quiz-stop:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #71819b;
+    color: white;
+}
+
 /* Responzivní zobrazení */
 
 @media (max-width: 700px) {
