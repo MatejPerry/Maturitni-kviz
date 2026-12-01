@@ -11,6 +11,7 @@ export default function Quiz() {
   const [quizStarted, setQuizStarted] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [answerChecked, setAnswerChecked] = useState(false);
 
   const question = questions[currentQuestion];
 
@@ -19,23 +20,33 @@ export default function Quiz() {
   }
 
   function selectAnswer(index) {
-    setSelectedAnswer(index);
+    if (!answerChecked) {
+      setSelectedAnswer(index);
+    }
+  }
+
+  function checkAnswer() {
+    if (selectedAnswer !== null) {
+      setAnswerChecked(true);
+    }
   }
 
   function nextQuestion() {
     if (
-      selectedAnswer !== null &&
+      answerChecked &&
       currentQuestion < questions.length - 1
     ) {
       setCurrentQuestion(currentQuestion + 1);
       setSelectedAnswer(null);
+      setAnswerChecked(false);
     }
-
   }
+
   function stopQuiz() {
     setQuizStarted(false);
     setCurrentQuestion(0);
     setSelectedAnswer(null);
+    setAnswerChecked(false);
   }
 
   return (
@@ -98,18 +109,30 @@ export default function Quiz() {
               totalQuestions={questions.length}
               selectedAnswer={selectedAnswer}
               onSelectAnswer={selectAnswer}
+              answerChecked={answerChecked}
             />
 
-            <button className="quiz-stop" onClick={stopQuiz}>
-              Zastavit kvíz
+            <button
+              className="quiz-check"
+              onClick={checkAnswer}
+              disabled={selectedAnswer === null || answerChecked}
+            >
+              Vyhodnotit odpověď
             </button>
 
             <button
               className="quiz-next"
               onClick={nextQuestion}
-              disabled={selectedAnswer === null}
+              disabled={
+                !answerChecked ||
+                currentQuestion === questions.length - 1
+              }
             >
               Další otázka →
+            </button>
+
+            <button className="quiz-stop" onClick={stopQuiz}>
+              Zastavit kvíz
             </button>
           </>
         )

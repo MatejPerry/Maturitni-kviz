@@ -7,7 +7,8 @@ export default function Question({
   questionNumber,
   totalQuestions,
   selectedAnswer,
-  onSelectAnswer
+  onSelectAnswer,
+  answerChecked
 }) {
   return (
     <div className="quiz-content">
@@ -18,15 +19,31 @@ export default function Question({
       <h3>{question.question}</h3>
 
       <div className="quiz-answers">
-        {question.answers.map((answer, index) => (
-          <button
-            key={index}
-            className={selectedAnswer === index ? "selected" : ""}
-            onClick={() => onSelectAnswer(index)}
-          >
-            {answer}
-          </button>
-        ))}
+        {question.answers.map((answer, index) => {
+          let answerClass = "";
+
+          if (answerChecked && index === question.correctAnswer) {
+            answerClass = "correct";
+          } else if (
+            answerChecked &&
+            index === selectedAnswer
+          ) {
+            answerClass = "incorrect";
+          } else if (selectedAnswer === index) {
+            answerClass = "selected";
+          }
+
+          return (
+            <button
+              key={index}
+              className={answerClass}
+              onClick={() => onSelectAnswer(index)}
+              disabled={answerChecked}
+            >
+              {answer}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

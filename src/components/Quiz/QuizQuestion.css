@@ -1,4 +1,6 @@
 
+/* Hlavní karta otázky */
+
 .quiz-content {
     max-width: 850px;
     margin: 50px auto;
@@ -8,11 +10,15 @@
     border-radius: 16px;
 }
 
+/* Číslo otázky */
+
 .quiz-progress {
     color: #8b9bb5;
     font-size: 14px;
     margin-bottom: 25px;
 }
+
+/* Text otázky */
 
 .quiz-content h3 {
     font-size: 25px;
@@ -20,6 +26,8 @@
     margin-bottom: 30px;
     line-height: 1.4;
 }
+
+/* Odpovědi */
 
 .quiz-answers {
     display: grid;
@@ -40,17 +48,63 @@
     transition: 0.2s ease;
 }
 
-.quiz-answers button:hover {
+.quiz-answers button:hover:not(:disabled) {
     background: #263d60;
     border-color: #3985f7;
     transform: translateY(-2px);
 }
+
+/* Vybraná odpověď */
 
 .quiz-answers button.selected {
     background: rgba(38, 116, 232, 0.2);
     border-color: #3988ff;
     color: white;
 }
+
+/* Správná odpověď */
+
+.quiz-answers button.correct {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: #22c55e;
+    color: #4ade80;
+}
+
+/* Špatná odpověď */
+
+.quiz-answers button.incorrect {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #f87171;
+}
+
+/* Tlačítko vyhodnocení */
+
+.quiz-check {
+    display: block;
+    margin: 25px 0 0 auto;
+    padding: 13px 28px;
+    background: #2674e8;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.quiz-check:hover:not(:disabled) {
+    background: #3988ff;
+}
+
+.quiz-check:disabled {
+    background: #34445f;
+    color: #8795aa;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Další otázka */
 
 .quiz-next {
     display: block;
@@ -66,7 +120,7 @@
     transition: 0.2s ease;
 }
 
-.quiz-next:hover {
+.quiz-next:hover:not(:disabled) {
     background: #3988ff;
 }
 
@@ -77,9 +131,7 @@
     opacity: 0.7;
 }
 
-.quiz-next:disabled:hover {
-    background: #34445f;
-}
+/* Responzivní zobrazení */
 
 @media (max-width: 600px) {
     .quiz-content {
